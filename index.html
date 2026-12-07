@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d20">
+  <meta name="description" content="Rescate Espacial: una aventura por cinco misiones para rescatar astronautas.">
+  <title>Rescate Espacial | Equipo 1</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .game-frame-wrap {
+      position: relative;
+      min-height: 520px;
+    }
+
+    .game-frame-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 520px;
+      border: 0;
+      background: #171329;
+    }
+
+    .game-frame-wrap iframe[hidden] {
+      display: none;
+    }
+
+    .game-placeholder {
+      min-height: 520px;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .leaderboard-list {
+      margin: 0;
+      padding: 8px 22px;
+      color: var(--text);
+      line-height: 2;
+    }
+
+    .status {
+      margin-top: 18px;
+    }
+
+    @media(max-width:700px) {
+      .game-frame-wrap,
+      .game-placeholder {
+        min-height: 360px;
+      }
+
+      .game-frame-wrap iframe {
+        height: 360px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="space-noise" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#" data-page="inicio" aria-label="Rescate Espacial, inicio">
+      <span class="brand-icon">✦</span>
+      <span>
+        RESCATE<span class="brand-accent"> ESPACIAL</span>
+        <small>EQUIPO 1 · MISIÓN 2026</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+
+    <nav class="main-nav" id="mainNav">
+      <button class="nav-link active" data-page="inicio">Inicio</button>
+      <button class="nav-link" data-page="instrucciones">Cómo jugar</button>
+      <button class="nav-link" data-page="niveles">Niveles</button>
+      <button class="nav-link" data-page="juego">Jugar</button>
+      <button class="nav-link" data-page="resultados">Resultados</button>
+      <button class="nav-link" data-page="creditos">Créditos</button>
+    </nav>
+
+    <button class="theme-toggle" id="themeToggle" title="Cambiar tema" aria-label="Cambiar tema">☼</button>
+  </header>
+
+  <main>
+
+    <!-- INICIO -->
+    <section class="page active-page" id="page-inicio">
+      <div class="hero section-wrap">
+        <div class="hero-copy">
+          <span class="eyebrow">
+            <span class="pulse-dot"></span>
+            SEÑAL DE EMERGENCIA RECIBIDA
+          </span>
+
+          <h1>EL ESPACIO<br><span>TE NECESITA</span></h1>
+
+          <p class="hero-lead">
+            Una misión, cinco niveles y muchos astronautas esperando ser rescatados.
+            ¿Estás listo para despegar?
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-go="juego">
+              INICIAR MISIÓN <span>↗</span>
+            </button>
+            <button class="btn btn-ghost" data-go="instrucciones">
+              CONOCER EL JUEGO
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div><strong>05</strong><span>NIVELES</span></div>
+            <div><strong>03</strong><span>VIDAS</span></div>
+            <div><strong>01</strong><span>MISIÓN</span></div>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-label="Ilustración de una nave espacial">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="planet planet-large"></div>
+          <div class="planet planet-small"></div>
+          <div class="hero-star star-a">✦</div>
+          <div class="hero-star star-b">✧</div>
+          <div class="ship">🚀</div>
+          <div class="floating-label label-top">SECTOR 07 <span>● ACTIVO</span></div>
+          <div class="floating-label label-bottom">OBJETIVO: RESCATE</div>
+        </div>
+      </div>
+
+      <div class="section-wrap intro-strip">
+        <div>
+          <span class="strip-icon">⌁</span>
+          <span><b>Explora</b><small>Recorre el universo</small></span>
+        </div>
+        <div>
+          <span class="strip-icon">✧</span>
+          <span><b>Sobrevive</b><small>Evita los obstáculos</small></span>
+        </div>
+        <div>
+          <span class="strip-icon">♙</span>
+          <span><b>Rescata</b><small>Salva a los astronautas</small></span>
+        </div>
+      </div>
+
+      <div class="section-wrap home-bottom">
+        <div>
+          <span class="eyebrow">TU OBJETIVO</span>
+          <h2>NO DEJES A NADIE ATRÁS.</h2>
+          <p>Completa las cinco misiones, supera los desafíos y demuestra tus habilidades como piloto espacial.</p>
+        </div>
+        <button class="text-button" data-go="niveles">
+          EXPLORAR NIVELES <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- INSTRUCCIONES -->
+    <section class="page section-wrap" id="page-instrucciones">
+      <div class="page-heading">
+        <span class="eyebrow">CENTRO DE ENTRENAMIENTO</span>
+        <h1>ANTES DE <span>DESPEGAR</span></h1>
+        <p>Conoce los controles y las reglas para completar tu misión.</p>
+      </div>
+
+      <div class="instruction-grid">
+        <article class="info-card">
+          <div class="card-symbol">⌨</div>
+          <h3>Controles</h3>
+          <p>Utiliza las flechas del teclado para mover tu nave por el espacio.</p>
+          <div class="keys">
+            <kbd>↑</kbd>
+            <div><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></div>
+          </div>
+        </article>
+
+        <article class="info-card">
+          <div class="card-symbol">♥</div>
+          <h3>Vidas</h3>
+          <p>Comienzas con tres vidas. Si chocas con obstáculos, puedes perder una.</p>
+          <div class="life-icons">♥ ♥ ♥</div>
+        </article>
+
+        <article class="info-card">
+          <div class="card-symbol">✦</div>
+          <h3>Puntuación</h3>
+          <p>Recoge los objetos especiales de cada misión para conseguir puntos.</p>
+          <div class="score-example">+5 <span>ESTRELLAS</span></div>
+        </article>
+
+        <article class="info-card">
+          <div class="card-symbol">⏱</div>
+          <h3>Tiempo y objetivo</h3>
+          <p>Completa el objetivo de cada nivel antes de que termine el tiempo, cuando aplique.</p>
+          <div class="time-example">MISIÓN EN CURSO</div>
+        </article>
+      </div>
+
+      <div class="warning-panel">
+        <span>⚠</span>
+        <div>
+          <b>¡ATENCIÓN, PILOTO!</b>
+          <p>Evita meteoritos y enemigos. Si pierdes tus tres vidas o se termina el tiempo en los niveles que lo utilizan, la partida puede finalizar.</p>
+        </div>
+      </div>
+
+      <div class="center-action">
+        <button class="btn btn-primary" data-go="juego">
+          YA ESTOY LISTO <span>↗</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- NIVELES -->
+    <section class="page section-wrap" id="page-niveles">
+      <div class="page-heading">
+        <span class="eyebrow">ARCHIVO DE MISIONES</span>
+        <h1>CINCO RETOS. <span>UN UNIVERSO.</span></h1>
+        <p>Consulta el objetivo de cada misión antes de comenzar.</p>
+      </div>
+
+      <div class="levels-grid" id="levelsGrid"></div>
+
+      <p class="small-note">
+        La dificultad indicada organiza las misiones de acuerdo con el proyecto.
+        Los objetivos se muestran según las instrucciones proporcionadas por el equipo.
+      </p>
+    </section>
+
+    <!-- JUEGO -->
+    <section class="page section-wrap" id="page-juego">
+      <div class="page-heading compact-heading">
+        <span class="eyebrow">CABINA DE PILOTAJE</span>
+        <h1>COMIENZA EL <span>RESCATE</span></h1>
+        <p>Registra tu alias y después inicia el videojuego.</p>
+      </div>
+
+      <div class="player-panel">
+        <form class="player-form" onsubmit="return false">
+          <label for="playerName">NOMBRE O ALIAS DEL JUGADOR</label>
+          <div class="player-input-row">
+            <input id="playerName" name="playerName" maxlength="24" placeholder="Escribe tu nombre..." required>
+            <span class="btn btn-primary" aria-hidden="true">PILOTO</span>
+          </div>
+        </form>
+      </div>
+
+      <div class="game-shell">
+        <div class="game-topbar">
+          <span><i class="live-dot"></i> TRANSMISIÓN DEL JUEGO</span>
+          <span>RESCATE ESPACIAL · 5 NIVELES</span>
+        </div>
+
+        <div class="game-frame-wrap" id="gameFrameWrap">
+          <div class="game-placeholder" id="gameNotice">
+            <div class="placeholder-rocket">🚀</div>
+            <h2>CARGANDO MISIÓN...</h2>
+            <p>El videojuego se está preparando.</p>
+          </div>
+
+          <iframe
+            id="gameFrame"
+            src="/game/index.html"
+            title="Videojuego Rescate Espacial"
+            allow="fullscreen; autoplay"
+            allowfullscreen
+            hidden>
+          </iframe>
+        </div>
+
+        <div class="game-footer">
+          <span>CONTROLES: FLECHAS DEL TECLADO</span>
+          <span>JUEGA Y GUARDA TU RESULTADO</span>
+        </div>
+      </div>
+
+      <div class="connection-note status" id="connectionStatus">
+        Conectando con el servidor...
+      </div>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section class="page section-wrap" id="page-resultados">
+      <div class="page-heading">
+        <span class="eyebrow">CENTRO DE DATOS</span>
+        <h1>REGISTRO DE <span>EXPLORADORES</span></h1>
+        <p>Consulta las partidas que el servidor ha recibido y guardado.</p>
+      </div>
+
+      <div class="results-summary">
+        <div class="summary-card">
+          <small>PARTIDAS REGISTRADAS</small>
+          <strong id="statGames">—</strong>
+        </div>
+        <div class="summary-card">
+          <small>VICTORIAS</small>
+          <strong id="statWins">—</strong>
+        </div>
+        <div class="summary-card">
+          <small>RÉCORD DE PUNTOS</small>
+          <strong id="statRecord">—</strong>
+        </div>
+      </div>
+
+      <div class="table-panel">
+        <div class="table-heading">
+          <div>
+            <span class="eyebrow">TOP EXPLORADORES</span>
+            <h2>MEJORES PUNTUACIONES</h2>
+          </div>
+        </div>
+        <ol id="leaderboard" class="leaderboard-list">
+          <li>Conectando con el servidor...</li>
+        </ol>
+      </div>
+
+      <div class="table-panel history-panel">
+        <div class="table-heading">
+          <div>
+            <span class="eyebrow">ÚLTIMOS REGISTROS</span>
+            <h2>HISTORIAL DE PARTIDAS</h2>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>JUGADOR</th>
+                <th>PUNTOS</th>
+                <th>NIVEL</th>
+                <th>RESULTADO</th>
+                <th>FECHA</th>
+              </tr>
+            </thead>
+            <tbody id="history">
+              <tr>
+                <td colspan="5" class="empty-cell">Cargando historial...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p class="small-note">
+        Solo se mostrarán partidas recibidas y almacenadas por el servidor.
+        No se generan puntuaciones de ejemplo.
+      </p>
+    </section>
+
+    <!-- CREDITOS -->
+    <section class="page section-wrap" id="page-creditos">
+      <div class="page-heading">
+        <span class="eyebrow">TRIPULACIÓN DE LA MISIÓN</span>
+        <h1>EL EQUIPO <span>DETRÁS DEL RESCATE</span></h1>
+        <p>Proyecto final de desarrollo de videojuegos, página web y servidor.</p>
+      </div>
+
+      <div class="team-card">
+        <div class="team-emblem">✦</div>
+        <span class="eyebrow">EQUIPO 1</span>
+        <h2>RESCATE ESPACIAL</h2>
+
+        <div class="team-list">
+          <div><span>01</span> Daniela Lizeth Escamilla Martinez</div>
+          <div><span>02</span> Karla Joselyn Santos Muñoz</div>
+          <div><span>03</span> Brisa Amanda Gonzalez Villanueva</div>
+          <div><span>04</span> America Sherlin Tellez Ledezma</div>
+          <div><span>05</span> Esthefany Michelle Garza Arredondo</div>
+        </div>
+      </div>
+
+      <div class="tech-list">
+        <span>HTML5</span>
+        <span>CSS3</span>
+        <span>JAVASCRIPT</span>
+        <span>NODE.JS</span>
+        <span>EXPRESS</span>
+        <span>SQLITE</span>
+        <span>SCRATCH</span>
+      </div>
+
+      <p class="credits-note">
+        Una aventura creada para demostrar creatividad, lógica y trabajo en equipo.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#" data-page="inicio">
+      <span class="brand-icon">✦</span>
+      <span>
+        RESCATE<span class="brand-accent"> ESPACIAL</span>
+        <small>EQUIPO 1</small>
+      </span>
+    </a>
+
+    <p>© 2026 · Proyecto escolar · Equipo 1</p>
+
+    <button class="back-top" data-go="inicio">
+      VOLVER AL INICIO ↑
+    </button>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
